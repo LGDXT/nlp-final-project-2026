@@ -1,0 +1,22 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Data & large binaries (keep raw large datasets/models out of git)
+*.bin
+*.pt
+*.pth
+*.safetensors
+*.model
+*.mp4
+*.mov
+*.zip
+
+# IDE & OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

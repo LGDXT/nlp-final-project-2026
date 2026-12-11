@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>网络黑话的词向量 | 文本表示</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  <script defer src="module_a.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">自然语言处理 · 文本表示</p>
+      <h1>网络黑话的词向量</h1>
+      <p>相似的使用语境，能不能让不同的词在向量空间里靠近？</p>
+    </header>
+
+    <section aria-labelledby="background-title">
+      <h2 id="background-title">从词编号到语境</h2>
+      <div class="cards">
+        <article>
+          <h3>One-Hot</h3>
+          <p>「傻逼」和「伞兵」各占词表里的一个位置。它们的 One-Hot 向量正交，余弦相似度为 0。</p>
+        </article>
+        <article>
+          <h3>LSA</h3>
+          <p>从整批评论的词–文档矩阵提取潜在语义。两个词即使没有同时出现，也可能因为共享语境而接近。</p>
+        </article>
+      </div>
+    </section>
+
+    <section aria-labelledby="window-title">
+      <h2 id="window-title">Word2Vec 滑动窗口</h2>
+      <p>点「下一步」，中心词向右移一格，周围的上下文也会更新。样本里的箭头表示用左边的词预测右边的词。</p>
+      <div class="controls">
+        <label for="mode">训练模式</label>
+        <select id="mode">
+          <option value="skipgram">Skip-gram</option>
+          <option value="cbow">CBOW</option>
+        </select>
+        <button id="previous" type="button">上一步</button>
+        <button id="next" type="button">下一步</button>
+        <button id="change-sentence" class="refresh-button" type="button">换一句</button>
+      </div>
+      <p><span class="legend center">中心词</span> <span class="legend context">上下文</span></p>
+      <div id="tokens" class="tokens" aria-label="示例句分词"></div>
+      <p>本步生成的训练样本</p>
+      <ul id="pairs" aria-live="polite"></ul>
+    </section>
+
+    <section aria-labelledby="chart-title">
+      <h2 id="chart-title">黑话词向量散点图</h2>
+      <p>坐标来自二维 PCA 投影，悬停查看用原始 100 维向量计算的余弦近邻。</p>
+      <div class="controls">
+        <button id="change-words" class="refresh-button" type="button" disabled>换一组词</button>
+        <p id="chart-status" role="status">正在读取训练结果。</p>
+      </div>
+      <div id="chart" hidden></div>
+    </section>
+  </main>
+</body>
+</html>

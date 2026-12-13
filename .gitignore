@@ -20,3 +20,10 @@ __pycache__/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Member A local environment and COLD dataset
+/.uv-cache/
+/.uv-python/
+/data/cold*.csv
+/data/train.csv
+/data/test.csv

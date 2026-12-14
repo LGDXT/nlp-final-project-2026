@@ -3,17 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>网络黑话的词向量 | 文本表示</title>
+  <title>从网络黑话到阴阳怪气 | 文本表示</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
   <script defer src="module_a.js"></script>
+  <script defer src="module_b.js"></script>
 </head>
 <body>
   <main>
     <header>
-      <p class="eyebrow">自然语言处理 · 文本表示</p>
-      <h1>网络黑话的词向量</h1>
-      <p>相似的使用语境，能不能让不同的词在向量空间里靠近？</p>
+      <p class="eyebrow">自然语言处理 · 文本表示（Word2Vec 核心原理与 BERT 动态对比）</p>
+      <h1>从网络黑话到阴阳怪气</h1>
+      <p>相似的使用语境如何让黑话在词向量空间里靠近？当字面全是褒义或一词多义时，BERT 上下文动态表示又如何破局？</p>
     </header>
 
     <section aria-labelledby="background-title">
@@ -57,6 +58,51 @@
         <p id="chart-status" role="status">正在读取训练结果。</p>
       </div>
       <div id="chart" hidden></div>
+    </section>
+
+    <section aria-labelledby="bert-compare-title">
+      <h2 id="bert-compare-title">静态词向量瓶颈与 BERT 上下文动态表示</h2>
+      <p>Word2Vec 训练完成后是一张静态查表：无论语境是正常夸奖还是阴阳怪气、是饮品还是黑话，同一个词永远映射到唯一固定点（相似度恒为 1.00）。BERT 则依据整句上下文动态计算词向量。</p>
+      <div class="controls">
+        <label for="bert-target">选择目标词</label>
+        <select id="bert-target" disabled></select>
+        <p id="bert-layer-status" class="status-text" role="status">正在读取 BERT 实验结果。</p>
+      </div>
+      <div class="chart-pair">
+        <div class="chart-panel">
+          <div id="bert-static-chart" class="sub-chart" hidden></div>
+          <p class="chart-note">左图：Word2Vec 静态表示（一词一向量，正常与反讽/黑话语境全部重合在同一点）。</p>
+        </div>
+        <div class="chart-panel">
+          <div id="bert-dynamic-chart" class="sub-chart" hidden></div>
+          <p class="chart-note">右图：BERT 768 维隐向量经 PCA 降维（悬停查看完整贴吧原帖与对照句）。</p>
+        </div>
+      </div>
+      <div class="table-wrap">
+        <table id="bert-sim-table">
+          <thead>
+            <tr>
+              <th>目标词</th>
+              <th>正常语境对照句</th>
+              <th>贴吧阴阳怪气 / 黑话原帖</th>
+              <th>Word2Vec 相似度</th>
+              <th>BERT 相似度</th>
+            </tr>
+          </thead>
+          <tbody id="bert-sim-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="bert-attn-title">
+      <h2 id="bert-attn-title">BERT Self-Attention 注意力热力图</h2>
+      <p>展示选定层 12 个注意力头的平均权重（纵轴为发起关注的 Query 字，横轴为被关注的 Key 字），观察模型如何在句子内部捕捉反讽或黑话语境线索。</p>
+      <div class="controls">
+        <label for="bert-attn-select">选择演示句</label>
+        <select id="bert-attn-select" disabled></select>
+        <p id="bert-attn-status" class="status-text" role="status"></p>
+      </div>
+      <div id="bert-attn-chart" class="attn-chart" hidden></div>
     </section>
   </main>
 </body>

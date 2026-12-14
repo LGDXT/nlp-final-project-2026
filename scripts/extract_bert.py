@@ -193,7 +193,12 @@ def main():
             clean_matrix = attn_mean[1:-1, 1:-1]
             # 重新按行归一化，使每行注意力权重之和为 1，热力图对比更直观
             row_sums = clean_matrix.sum(axis=1, keepdims=True)
-            clean_matrix = np.divide(clean_matrix, row_sums, where=row_sums > 0)
+            clean_matrix = np.divide(
+                clean_matrix,
+                row_sums,
+                out=np.zeros_like(clean_matrix),
+                where=row_sums > 0,
+            )
 
             attention_examples.append({
                 "id": r["id"],
@@ -217,7 +222,12 @@ def main():
     os.makedirs(os.path.dirname(OUTPUT_JSON_PATH), exist_ok=True)
     with open(OUTPUT_JSON_PATH, "w", encoding="utf-8") as f:
         json.dump(export_data, f, ensure_ascii=False, indent=2)
-    print(f"\n[成功] 已导出 BERT 可视化数据到：{OUTPUT_JSON_PATH}")
+    output_js_path = os.path.splitext(OUTPUT_JSON_PATH)[0] + ".js"
+    with open(output_js_path, "w", encoding="utf-8") as f:
+        f.write("window.bertData = ")
+        json.dump(export_data, f, ensure_ascii=False)
+        f.write(";\n")
+    print(f"\n[成功] 已导出 BERT 可视化数据到：{OUTPUT_JSON_PATH} 与 {output_js_path}")
 
 
 if __name__ == "__main__":

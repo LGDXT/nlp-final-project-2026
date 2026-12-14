@@ -14,7 +14,7 @@ h2 { font-size: 1.65rem; margin: 2rem 0 .75rem; }
 h3 { margin: 0 0 .5rem; }
 p { margin: .6rem 0; }
 .cards { display: grid; gap: .8rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-article, #chart { background: #fff; border: 1px solid #cad7ce; border-radius: .75rem; }
+article, #chart, .sub-chart, .attn-chart, .table-wrap { background: #fff; border: 1px solid #cad7ce; border-radius: .75rem; }
 article { padding: 1.1rem 1.25rem; }
 .controls, .tokens { display: flex; flex-wrap: wrap; align-items: center; gap: .55rem; }
 select, button { font: inherit; padding: .35rem .65rem; border: 1px solid #598071; border-radius: .4rem; color: inherit; background: #fff; }
@@ -27,6 +27,22 @@ button:disabled { opacity: .5; }
 .context { color: #173c66; background: #d7e8fc; }
 #pairs { margin-top: .3rem; }
 #chart { height: clamp(22rem, 55vw, 34rem); }
+.status-text { margin: 0; font-size: .92rem; color: #35675b; }
+.chart-pair { display: grid; gap: .9rem; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: .75rem; }
+.sub-chart { height: clamp(19rem, 36vw, 25rem); }
+.attn-chart { height: clamp(23rem, 48vw, 33rem); margin-top: .75rem; }
+.chart-note { font-size: .88rem; color: #4a635d; margin: .45rem .15rem 0; }
+.table-wrap { margin-top: 1rem; overflow-x: auto; }
+#bert-sim-table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+#bert-sim-table th, #bert-sim-table td { padding: .6rem .75rem; border-bottom: 1px solid #e1e9e3; text-align: left; vertical-align: top; }
+#bert-sim-table th { background: #eaf0eb; color: #173f38; white-space: nowrap; }
+#bert-sim-table tbody tr:last-child td { border-bottom: none; }
+.sim-num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sim-bert { color: #a32751; font-weight: 700; }
+
+@media (max-width: 45rem) {
+  .chart-pair { grid-template-columns: 1fr; }
+}
 
 @media (max-width: 35rem) {
   main { margin-top: 1rem; }
